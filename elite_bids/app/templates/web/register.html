@@ -1,0 +1,200 @@
+{% load static %}
+{% csrf_token %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <link href="{% static 'web_css/bootstrap.css' %}" rel="stylesheet">
+    <link href="{% static 'web_css/responsive.css' %}" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <style type="text/css">
+        .login{
+            width: 388px;
+            height: 837px;
+            margin: 50px;
+            margin-left: 450px;
+            padding: 50px;
+            box-shadow: rgb(0 0 0 / 24%) 0px 3px 8px;
+
+           }
+        .input{
+            width: 300px;
+            height: 46px;
+            box-shadow: rgb(0 0 0 / 10%) 0px 1px 3px 0px, rgb(0 0 0 / 6%) 0px 1px 2px 0px;
+            border: none;    
+            font-family: sans-serif;
+            padding-left: 39px;
+            font-size: 15px;
+            color: grey;
+            border-radius: 15px
+        }
+         input:focus { 
+            outline: none !important;
+            border-color: #719ECE;
+            box-shadow: 0 0 10px #719ECE;
+        }
+         textarea:focus { 
+            outline: none !important;
+            border-color: #719ECE;
+            box-shadow: 0 0 10px #719ECE;
+        }
+        .submit{
+             background-color: #007bff;
+             color: white;
+             padding-left: 2px !important;
+             cursor: pointer;
+        }
+        h2{
+            text-align: center;
+            font-family: fangsong;
+            color: darkblue;
+            font-weight: bold;
+        }
+        .fa-envelope{
+            position: relative;
+            top: 45px;
+            left: -91px;
+        }
+        .fa-lock{
+            position: relative;
+            top: 45px;
+            left: -61px;
+        }
+        .fa-user{
+            position: relative;
+            top: 45px;
+            left: -61px;
+        }
+        .fa-phone{
+            position: relative;
+            top: 45px;
+            left: -61px;
+        }
+        .fa-map-marker{
+            position: relative;
+            top: 38px;
+            left: -56px;
+        }
+        a{
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<section class="lognin section">
+    <div class="login">
+        <h2>Register</h2><br>
+        <form>
+            <label>Full name</label>
+            <i class="fa fa-user" aria-hidden="true"></i><input type="text" name="" placeholder="Enter your Full Name" class="input" id="txtName"><br><br>
+
+            <label>Mobile No</label>
+            <i class="fa fa-phone" aria-hidden="true"></i><input type="text" name="" placeholder="Enter your Mobile No" class="input" id="txtMobileNo" maxlength="10"><br><br>
+
+            <label>Email address</label>
+            <i class="fa fa-envelope" aria-hidden="true"></i><input type="text" name="" placeholder="Enter your Email Id" class="input" id="txtEmail"><br><br>
+
+            <label>password</label>
+            <i class="fa fa-lock" aria-hidden="true"></i><input type="password" name="" placeholder="Enter  Password" class="input" id="txtPassword"><br><br>
+
+            
+            <label class="control-label">Address:</label>
+            <textarea class="form-control" type="text" id="txtAddress" placeholder="Address"></textarea></br></br>
+
+            <input type="submit" name="" value="Sign up" class="input submit" id="btn_submit"><br><br>
+            <p>Already registered?<a href="/web_login/" style="color: blue;">Login here</a></p>
+
+        </form>
+    </div>
+</section>
+
+
+
+<!-- Scroll To Top -->
+<div class="scroll-to-top scroll-to-target" data-target="html"><span class="fa fa-angle-up"></span></div>
+<script src="{% static 'web_js/jquery-3.2.1.min.js' %}"></script>
+
+<script type="text/javascript">
+
+ $(document).ready(function(){
+
+  $("#btn_submit").click(function (e) {
+    //verification
+    if ($("#txtName").val().trim().length < 1) {
+        alert("Please Enter Full Name");
+        $("#txtName").focus();
+        return false;
+    }
+
+    if ($("#txtMobileNo").val().trim().length < 10) {
+        alert("Please Enter Mobile number");
+        $("#txtMobileNo").focus();
+        return false;
+    }
+
+    if ($("#txtEmail").val().trim().length < 1) {
+        alert("Please Enter Email");
+        $("#txtEmail").focus();
+        return false;
+    }
+
+    if ($("#txtPassword").val().trim().length < 1) {
+        alert("Please Enter Password");
+        $("#txtPassword").focus();
+        return false;
+    }
+
+    if ($("#txtAddress").val().trim().length < 1) {
+        alert("Please Enter Address");
+        $("#txtAddress").focus();
+        return false;
+    }
+    
+    var formData = new FormData();
+    formData.append("csrfmiddlewaretoken", $('input[name=csrfmiddlewaretoken]').val());
+    formData.append("txtName", $("#txtName").val());
+    formData.append("txtMobileNo", $("#txtMobileNo").val());
+    formData.append("txtEmail", $("#txtEmail").val());
+    formData.append("txtPassword", $("#txtPassword").val());
+    formData.append("txtAddress", $("#txtAddress").val());
+
+    $.ajax({
+      beforeSend: function () {
+        // $(".btn .spinner-border").show();
+        $("#btn_submit").attr("disabled", true);
+      },
+      url: "/add_register/",
+      type: "POST",
+      data: formData,
+      processData: false,
+      contentType: false,
+      success: function (result) {
+
+        if(result == "10") {
+            alert("You are already Registered, Try to Login");
+        } else {
+            alert("Registration Successful");
+            window.location = '/web_login/';
+            location.reload();
+        }
+        
+      },
+      error: function (request, error) {
+        console.error(error);
+      },
+      complete: function () {
+        // $(".btn .spinner-border").hide();
+        $("#btn_submit").attr("disabled", false);
+      },
+    });
+  });
+
+});
+
+</script>
+
+
+</body>
+</html>

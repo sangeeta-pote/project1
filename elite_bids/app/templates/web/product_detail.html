@@ -1,0 +1,426 @@
+{% load static %}
+{% csrf_token %}
+<!DOCTYPE html>
+<html lang="en">
+<!-- Basic -->
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Site Metas -->
+    <title>ELITE BIDS</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <link rel="shortcut icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/bootstrap.min.css' %}">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/style.css' %}">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/responsive.css' %}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/custom.css' %}">
+
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+
+<body>
+
+
+    <!-- Start Main Top -->
+    <header class="main-header">
+        <!-- Start Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light navbar-default bootsnav" style="height: 75px;">
+            <div class="container">
+                <!-- Start Header Navigation -->
+                <div class="navbar-header">
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-menu"
+                        aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <a class="navbar-brand" href="/web_index/">
+                        <h2 style="font-weight: bolder;">ELITE BIDS</h2>
+                    </a>
+                </div>
+                <!-- End Header Navigation -->
+
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                <div class="collapse navbar-collapse" id="navbar-menu">
+                    <ul class="nav navbar-nav ml-auto" data-in="fadeInDown" data-out="fadeOutUp">
+                        <li class="nav-item"><a class="nav-link" href="/web_index/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/about/">About Us</a></li>
+                        <li class="nav-item active"><a class="nav-link" href="/shop/">SHOP</a></li>
+                        <li class="nav-item "><a class="nav-link" href="/contact/">Contact Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/my_requests/">Order Details</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/web_login/">Login</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- End Side Menu -->
+        </nav>
+        <!-- End Navigation -->
+    </header>
+    <!-- End Main Top -->
+
+    <!-- Start Top Search -->
+    <div class="top-search">
+        <div class="container">
+            <div class="input-group">
+                <span class="input-group-addon"><i class="fa fa-search"></i></span>
+                <input type="text" class="form-control" placeholder="Search">
+                <span class="input-group-addon close-search"><i class="fa fa-times"></i></span>
+            </div>
+        </div>
+    </div>
+    <!-- End Top Search -->
+
+    <!-- Start All Title Box -->
+    <div class="all-title-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>Shop Detail</h2>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Shop</a></li>
+                        <li class="breadcrumb-item active">Shop Detail </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End All Title Box -->
+
+    <!-- Start Shop Detail  -->
+    <input type="hidden" id="txtProductID" value="{{request.GET.id}}">
+
+    <div class="shop-detail-box-main">
+        <div class="container">
+            <div class="row" id="imageDiv">
+
+                <!-- <div class="col-xl-5 col-lg-5 col-md-6">
+                    <div id="carousel-example-1" class="single-product-slider carousel slide" data-ride="carousel">
+                        <div class="carousel-inner" role="listbox">
+                            <div class="carousel-item active"> <img class="d-block w-100" src="{% static 'images/big-img-01.jpg' %}" alt="First slide"> </div>                          
+                        </div>
+                    </div>
+                </div> -->
+
+                <div class="col-xl-4 col-lg-4 col-md-4">
+                    <div class="single-product-details">
+                        <h2 id="product_name"></h2>
+                        <h5 id="productPrice"></h5>
+                        <h4>Short Description:</h4>
+                        <p id="product_desc"></p>
+
+                        <div class="color-quality d-none">
+                            <div class="color-quality-right">
+                                <h5>Quantity:</h5>
+                                <select id="selQTY" class="frm-field required sect">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="exampleInputEmail1" class="form-label">Bid the Product Price</label>
+                            <input type="text" class="form-control" id="txtBidProductPrice"
+                                aria-describedby="emailHelp">
+                        </div>
+                        <p><span class="item_price" id="txtTotalAmt">₹0.00</span>
+
+                        </p>
+
+                        <div class="price-box-bar">
+                            <div class="cart-and-bay-btn">
+                                <form action="#" method="post">
+                                    <input type="hidden" name="cmd" value="_cart">
+                                    <input type="hidden" name="add" value="1">
+                                    <input type="hidden" name="googles_item" value="Farenheit">
+                                    <input type="hidden" name="amount" value="575.00">
+                                    <button type="button" class="btn hvr-hover" data-fancybox-close="" id="request">
+                                        Request</button>
+
+                                    <!-- <button type="button" class="btn hvr-hover" data-fancybox-close="" id="checkout">
+                                          Buy Now</button> -->
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- End Cart -->
+
+
+
+
+    <!-- Start Footer  -->
+    <footer>
+        <div class="footer-main">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-top-box">
+
+                            <ul class="list-time">
+                                <li>Monday - Friday: 08.00am to 05.00pm</li>
+                                <li>Saturday: 10.00am to 08.00pm</li>
+                                <li>Sunday: <span>Closed</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-top-box">
+
+                            <h1 class="text-white">ELITE BIDS</h1>
+                            <p>We are Experts in Antiques, providing authentic treasures for your home.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-top-box">
+
+
+                            <div class="social-icons">
+                                <ul>
+                                    <li><a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i
+                                                class="fab fa-facebook" aria-hidden="true"></i></a></li>
+                                    <li><a href="https://www.twitter.com" target="_blank" aria-label="Twitter"><i
+                                                class="fab fa-twitter" aria-hidden="true"></i></a></li>
+                                    <li><a href="https://www.instagram.com" target="_blank" aria-label="LinkedIn"><i
+                                                class="fab fa-instagram" aria-hidden="true"></i></a></li>
+
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-widget">
+                            <h4>About </h4>
+                            <p>Welcome to where history comes alive through our curated collection of exquisite
+                                antiques. Since we have been dedicated to offering authentic, high-quality pieces that
+                                add timeless charm and elegance to any space. Each item in our collection tells a unique
+                                story, and we take pride in preserving the legacy of these treasures. Explore our
+                                selection and find the perfect piece to bring a touch of history into your home.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-link">
+                            <h4>Information</h4>
+                            <ul>
+                                <li><a href="/about/">About Us</a></li>
+                                <li><a href="/shop/">Shop</a></li>
+                                <li><a href="/cart/">Cart</a></li>
+                                <li><a href="/contact/">Contact Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-link-contact">
+                            <h4>Contact Us</h4>
+                            <ul>
+                                <li>
+                                    <p><i class="fas fa-map-marker-alt"></i>Address: RPD Circle, Belagum</p>
+                                </li>
+                                <li>
+                                    <p><i class="fas fa-phone-square"></i>Phone: <a href="tel:+1-888705770">+91 888 705
+                                            770</a></p>
+                                </li>
+                                <li>
+                                    <p><i class="fas fa-envelope"></i>Email: <a
+                                            href="mailto:contactinfo@gmail.com">ELITE BIDS@gmail.com</a></p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- End Footer  -->
+
+    <!-- Start copyright  -->
+    <div class="footer-copyright">
+        <p class="footer-company">All Rights Reserved. &copy; 2024 <a href="#">ELITE BIDS</a>
+    </div>
+    <!-- End copyright  -->
+
+    <a href="#" id="back-to-top" title="Back to top" style="display: none;">&uarr;</a>
+
+    <!-- ALL JS FILES -->
+    <script src="{% static 'web_js/jquery-3.2.1.min.js' %}"></script>
+    <script src="{% static 'web_js/popper.min.js' %}"></script>
+    <script src="{% static 'web_js/bootstrap.min.js' %}"></script>
+    <!-- ALL PLUGINS -->
+    <script src="{% static 'web_js/jquery.superslides.min.js' %}"></script>
+    <script src="{% static 'web_js/bootstrap-select.js' %}"></script>
+    <script src="{% static 'web_js/inewsticker.js' %}"></script>
+    <script src="{% static 'web_js/bootsnav.js' %}"></script>
+    <script src="{% static 'web_js/images-loded.min.js' %}"></script>
+    <script src="{% static 'web_js/isotope.min.js' %}"></script>
+    <script src="{% static 'web_js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'web_js/baguetteBox.min.js' %}"></script>
+    <script src="{% static 'web_js/form-validator.min.js' %}"></script>
+    <script src="{% static 'web_js/contact-form-script.js' %}"></script>
+    <script src="{% static 'web_js/custom.js' %}"></script>
+
+    <script type="text/javascript">
+        getProductDetail();
+
+        function getProductDetail() {
+
+            var formData = new FormData();
+            formData.append("csrfmiddlewaretoken", $('input[name=csrfmiddlewaretoken]').val());
+            formData.append("txtProductID", $("#txtProductID").val());
+
+
+            $.ajax({
+
+                url: "/get_single_item/",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+
+                    for (var i = 0; i < response.length; i++) {
+                        var imgSub = response[i].ap_image.substring(3);
+
+                        $("#product_name").text(response[0].ap_name);
+                        $("#productPrice").text("₹" + response[0].ap_retail_rate);
+                        $("#product_desc").text(response[0].ap_description);
+                        $("#txtTotalAmt").text("₹" + response[0].ap_retail_rate);
+
+                        $("#imageDiv").append('<div class="col-xl-6 col-lg-6 col-md-6"><div id="carousel-example-1" class="single-product-slider carousel slide" data-ride="carousel"><div class="carousel-inner" role="listbox"><div class="carousel-item active"> <img class="d-block w-100" src="' + imgSub + '" alt="First slide"> </div></div></div></div>');
+                    }
+
+                }
+
+            });
+        }
+
+
+        $("#selQTY").change(function () {
+            var lclAmt = ($("#productPrice").text().trim()).substring(1);
+            var lclTotalAmt = ($("#selQTY").val() * lclAmt).toFixed(2);
+            // alert(lclTotalAmt);
+            $("#txtTotalAmt").text("₹" + lclTotalAmt);
+        });
+
+        $("#request").click(function () {
+
+            if ($("#txtBidProductPrice").val() === "") {
+                alert("Please enter bidding price");
+                $("#txtBidProductPrice").focus();
+                return false;
+            }
+
+            let formData = new FormData();
+            let lclAmt = ($("#txtTotalAmt").text().trim()).substring(1);
+            formData.append("csrfmiddlewaretoken", $('input[name=csrfmiddlewaretoken]').val());
+            formData.append("selQTY", $("#selQTY").val());
+            formData.append("txtBidProductPrice", $("#txtBidProductPrice").val());
+            formData.append("txtTotalAmt", parseInt(lclAmt));
+
+            $.ajax({
+                beforeSend: function () {
+                    $("#cart").attr("disabled", true);
+                },
+                url: "/add_request/",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (result) {
+
+                    if (result.trim() == '10') {
+                        alert("already you have requested for this product, thank you!!!");
+                        return false;
+
+                    }
+                    if (result == '0') {
+                        window.location = "/register/";
+                    } else {
+                        window.location = "/my_requests/";
+                    }
+
+                },
+                error: function (request, error) {
+                    console.error(error);
+                },
+                complete: function () {
+                    $("#cart").attr("disabled", false);
+                },
+            });
+        });
+
+
+        $("#checkout").click(function () {
+
+            var formData = new FormData();
+            formData.append("csrfmiddlewaretoken", $('input[name=csrfmiddlewaretoken]').val());
+            formData.append("selQTY", $("#selQTY").val());
+            $.ajax({
+                beforeSend: function () {
+                    // $(".btn .spinner-border").show();
+                    $("#btn_submit").attr("disabled", true);
+                },
+                url: "/check_checkout/",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (result) {
+                    if (result == '0') {
+                        window.location = "/register/";
+                    } else {
+                        window.location = "/checkout/?id=" + result + "&qty=" + $("#selQTY").val();
+                    }
+
+                },
+                error: function (request, error) {
+                    console.error(error);
+                },
+                complete: function () {
+                    // $(".btn .spinner-border").hide();
+                    $("#btn_submit").attr("disabled", false);
+                },
+            });
+        });
+
+
+
+    </script>
+
+</body>
+
+</html>

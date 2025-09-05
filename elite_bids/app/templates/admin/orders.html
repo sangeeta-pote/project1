@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>orders</title>
+    <meta
+      content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+      name="viewport"
+    />
+    
+
+    
+    <!-- Fonts and icons -->
+    <script src="/static/admin/assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons",
+          ],
+          urls: ["/static/admin/assets/css/fonts.min.css"],
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="/static/admin/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/static/admin/assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="/static/admin/assets/css/kaiadmin.min.css" />
+
+    <!-- CSS Just for demo purpose, don't include it in your project -->
+    <link rel="stylesheet" href="/static/admin/assets/css/demo.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <!-- Logo Header -->
+          <div class="logo-header">
+            <a href="/index/" class="logo">
+              <h2 class="text-white">Antique Pieces</h2>
+            </a>
+            <div class="nav-toggle">
+              <button class="btn btn-toggle toggle-sidebar">
+                <i class="gg-menu-right"></i>
+              </button>
+              <button class="btn btn-toggle sidenav-toggler">
+                <i class="gg-menu-left"></i>
+              </button>
+            </div>
+            <button class="topbar-toggler more">
+              <i class="gg-more-vertical-alt"></i>
+            </button>
+          </div>
+          <!-- End Logo Header -->
+         
+            
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item active">
+                <a href="/dashboard/">
+                  <i class="fas fa-home"></i>
+                  <p>Dashboard</p>
+                </a>
+                <a href="/admin_master/">
+                  <i class="fas fa-home"></i>
+                  <p>Admin Master</p>
+                </a>
+                <a href="/vendors/">
+                  <i class="fas fa-home"></i>
+                  <p>Vendors</p>
+                </a>
+                <a href="/category/">
+                  <i class="fas fa-home"></i>
+                  <p>Category</p>
+                </a>
+                <a href="/product/">
+                  <i class="fas fa-home"></i>
+                  <p>Product</p>
+                </a>
+                <a href="/Users/">
+                  <i class="fas fa-home"></i>
+                  <p>Users</p>
+                </a>
+                <a href="/orders/">
+                  <i class="fas fa-home"></i>
+                  <p>Orders</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- End Sidebar -->
+
+      <div class="main-panel">
+        <div class="main-header">
+          <div class="main-header-logo">
+            <!-- Logo Header -->
+            <div class="logo-header" data-background-color="dark">
+              <a href="/index/" class="logo">
+                <img
+                  src="/static/admin/assets/img/kaiadmin/logo_light.svg"
+                  alt="navbar brand"
+                  class="navbar-brand"
+                  height="20"
+                />
+              </a>
+              <div class="nav-toggle">
+                <button class="btn btn-toggle toggle-sidebar">
+                  <i class="gg-menu-right"></i>
+                </button>
+                <button class="btn btn-toggle sidenav-toggler">
+                  <i class="gg-menu-left"></i>
+                </button>
+              </div>
+              <button class="topbar-toggler more">
+                <i class="gg-more-vertical-alt"></i>
+              </button>
+            </div>
+           <!-- End Logo Header -->
+          </div>
+          <!-- Navbar Header -->
+          <nav
+         class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom"
+       >
+         <div class="container-fluid">
+          
+
+           <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+             
+             
+
+             <li class="nav-item topbar-user dropdown hidden-caret">
+               <a
+                 class="dropdown-toggle profile-pic"
+                 data-bs-toggle="dropdown"
+                 href="#"
+                 aria-expanded="false"
+               >
+               <div class="avatar-sm">
+                 <img
+                   src="/static/admin/assets/img/profile3.jpg"
+                   alt="..."
+                   class="avatar-img rounded-circle"
+                 />
+               </div>
+                 
+               </a>
+               <ul class="dropdown-menu dropdown-user animated fadeIn">
+                 <div class="dropdown-user-scroll scrollbar-outer">
+                   
+                   <li>
+                     <div class="dropdown-divider sm"></div>
+                     
+                     <a class="dropdown-item" href="#">Logout</a>
+                   </li>
+                 </div>
+               </ul>
+             </li>
+           </ul>
+         </div>
+       </nav>
+           
+
+             
+               
+           
+        
+       <!-- End Navbar -->
+     </div>
+
+        <div class="container">
+          <div class="page-inner">
+            <div
+              class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4"
+            >
+              <div>
+                <h3 class="fw-bold mb-3">Orders</h3>
+                <!-- <h6 class="op-7 mb-2">Free Bootstrap 5 Admin Dashboard</h6> -->
+              </div>
+              <!-- <div class="ms-md-auto py-2 py-md-0">
+                <a href="#" class="btn btn-label-info btn-round me-2">Manage</a>
+                <a href="#" class="btn btn-primary btn-round">Add Customer</a>
+              </div> -->
+            </div>
+              
+       
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">Order Table</div>
+                  </div>
+                  <div class="card-body">
+                    <table class="table table-hover">
+                      <thead>
+                        <tr>
+                          <th scope="col">sl.no</th>
+                          <th scope="col">Order id</th>
+                          <th scope="col">User Name</th>
+                          <th scope="col">User Email</th>
+                          <th scope="col">User Mobile Number</th>
+                          <th scope="col">Order Date</th>
+                          <th scope="col">Order Transition</th>
+                          <th scope="col">Order Amount</th>
+                          <th scope="col">Action</th>
+
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>1</td>
+                          <td>12f</td>
+                          <td>abc</td>
+                          <td>abc@gmail.com</td>
+                          <td>7777773333</td>
+                          <td>20/06/2024</td>
+                          <td>fd</td>
+                          <td>20000</td>
+                          <td>fd</td>
+                        <tr>
+
+                        <tr>
+                          <td>2</td>
+                          <td>12f</td>
+                          <td>abc</td>
+                          <td>abc@gmail.com</td>
+                          <td>7777773333</td>
+                          <td>20/06/2024</td>
+                          <td>fd</td>
+                          <td>20000</td>
+                          <td>fd</td>
+                        <tr>
+                        <tr>
+                            <td>3</td>
+                            <td>12f</td>
+                            <td>abc</td>
+                            <td>abc@gmail.com</td>
+                            <td>7777773333</td>
+                            <td>20/06/2024</td>
+                            <td>fd</td>
+                            <td>20000</td>
+                            <td>fd</td>
+                            
+                        <tr>
+                            <tr>
+                                <td>4</td>
+                                <td>12f</td>
+                                <td>abc</td>
+                                <td>abc@gmail.com</td>
+                                <td>7777773333</td>
+                                <td>20/06/2024</td>
+                                <td>fd</td>
+                                <td>20000</td>
+                                <td>fd</td>
+                                
+                            <tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>12f</td>
+                                    <td>abc</td>
+                                    <td>abc@gmail.com</td>
+                                    <td>7777773333</td>
+                                    <td>20/06/2024</td>
+                                    <td>fd</td>
+                                    <td>20000</td>
+                                    <td>fd</td>
+                                    
+                                <tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>12f</td>
+                                        <td>abc</td>
+                                        <td>abc@gmail.com</td>
+                                        <td>7777773333</td>
+                                        <td>20/06/2024</td>
+                                        <td>fd</td>
+                                        <td>20000</td>
+                                        <td>fd</td>
+                                        
+                                    <tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>12f</td>
+                                            <td>abc</td>
+                                            <td>abc@gmail.com</td>
+                                            <td>7777773333</td>
+                                            <td>20/06/2024</td>
+                                            <td>fd</td>
+                                            <td>20000</td>
+                                            <td>fd</td>
+                                            
+                                        <tr>
+                                            <tr>
+                                                <td>8</td>
+                                                <td>12f</td>
+                                                <td>abc</td>
+                                                <td>abc@gmail.com</td>
+                                                <td>7777773333</td>
+                                                <td>20/06/2024</td>
+                                                <td>fd</td>
+                                                <td>20000</td>
+                                                <td>fd</td>
+                                                
+                                            <tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                
+               
+              </div>
+            </div>
+          </div>
+        </div>
+
+              
+             
+              
+                     
+      <!-- End Custom template -->
+    </div>
+    <!--   Core JS Files   -->
+    <script src="/static/admin/assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="/static/admin/assets/js/core/popper.min.js"></script>
+    <script src="/static/admin/assets/js/core/bootstrap.min.js"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="/static/admin/assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+    <!-- Chart JS -->
+    <script src="/static/admin/assets/js/plugin/chart.js/chart.min.js"></script>
+
+    <!-- jQuery Sparkline -->
+    <script src="/static/admin/assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js"></script>
+
+    <!-- Chart Circle -->
+    <script src="/static/admin/assets/js/plugin/chart-circle/circles.min.js"></script>
+
+    <!-- Datatables -->
+    <script src="/static/admin/assets/js/plugin/datatables/datatables.min.js"></script>
+
+    <!-- Bootstrap Notify -->
+    <!-- <script src="/static/admin/assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script> -->
+
+    <!-- jQuery Vector Maps -->
+    <script src="/static/admin/assets/js/plugin/jsvectormap/jsvectormap.min.js"></script>
+    <script src="/static/admin/assets/js/plugin/jsvectormap/world.js"></script>
+
+    <!-- Sweet Alert -->
+    <script src="/static/admin/assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="/static/admin/assets/js/kaiadmin.min.js"></script>
+
+    <!-- Kaiadmin DEMO methods, don't include it in your project! -->
+    <script src="/static/admin/assets/js/setting-demo.js"></script>
+    <script src="/static/admin/assets/js/demo.js"></script>
+    <script>
+      $("#lineChart").sparkline([102, 109, 120, 99, 110, 105, 115], {
+        type: "line",
+        height: "70",
+        width: "100%",
+        lineWidth: "2",
+        lineColor: "#177dff",
+        fillColor: "rgba(23, 125, 255, 0.14)",
+      });
+
+      $("#lineChart2").sparkline([99, 125, 122, 105, 110, 124, 115], {
+        type: "line",
+        height: "70",
+        width: "100%",
+        lineWidth: "2",
+        lineColor: "#f3545d",
+        fillColor: "rgba(243, 84, 93, .14)",
+      });
+
+      $("#lineChart3").sparkline([105, 103, 123, 100, 95, 105, 115], {
+        type: "line",
+        height: "70",
+        width: "100%",
+        lineWidth: "2",
+        lineColor: "#ffa534",
+        fillColor: "rgba(255, 165, 52, .14)",
+      });
+    </script>
+  </body>
+</html>

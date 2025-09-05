@@ -1,0 +1,542 @@
+{% load static %}
+{% csrf_token %}
+<!DOCTYPE html>
+<html lang="en">
+<!-- Basic -->
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Site Metas -->
+    <title>ELITE BIDS</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <!--     <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png"> -->
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/bootstrap.min.css' %}">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/style.css' %}">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/responsive.css' %}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/custom.css' %}">
+
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+
+<body>
+    <!-- Start Main Top -->
+
+
+    <!-- Start Main Top -->
+    <header class="main-header">
+        <!-- Start Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light navbar-default bootsnav" style="height: 75px;">
+            <div class="container">
+                <!-- Start Header Navigation -->
+                <div class="navbar-header">
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-menu"
+                        aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <a class="navbar-brand" href="/web_index/">
+                        <h2 style="font-weight: bolder;">ELITE BIDS</h2>
+                    </a>
+                </div>
+                <!-- End Header Navigation -->
+
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                <div class="collapse navbar-collapse" id="navbar-menu">
+                    <ul class="nav navbar-nav ml-auto" data-in="fadeInDown" data-out="fadeOutUp">
+                        <li class="nav-item active"><a class="nav-link" href="/web_index/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/about/">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/shop/">SHOP</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/contact/">Contact Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/my_requests/">Order Details</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/web_login/">Login</a></li>
+
+                    </ul>
+                </div>
+                <!-- /.navbar-collapse -->
+
+                <!-- Start Atribute Navigation -->
+                <!-- Start Atribute Navigation -->
+                <!-- <div class="attr-nav">
+                    <ul>
+                        <li class="">
+                            <a href="/cart/">
+                                <i class="fa fa-shopping-bag" style="font-size: 30px; padding-bottom: 5px; padding-left: 25px;"></i>
+
+                               
+                            </a>
+                        </li>
+                    </ul>
+                </div> -->
+                <!-- End Atribute Navigation -->
+            </div>
+
+        </nav>
+        <!-- End Navigation -->
+    </header>
+    <!-- End Main Top -->
+
+
+    <!-- Start Slider -->
+    <div id="slides-shop" class="cover-slides">
+        <ul class="slides-container">
+            <li class="text-center">
+                <img src="/static/images/atq2.jpg" alt="">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <!-- <h1 class="m-b-20"><strong>Welcome To <br> Freshshop</strong></h1> -->
+                            <!-- <p><a class="btn hvr-hover" href="/shop/">Shop Now</a></p> -->
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="text-center">
+                <img src="/static/images/atq4.jpg" alt="">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <!-- <p><a class="btn hvr-hover" href="#">Shop New</a></p> -->
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="text-center">
+                <img src="/static/images/atq5.jpg" alt="">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <!--   <h1 class="m-b-20"><strong>Welcome To <br> Freshshop</strong></h1>
+                            <p><a class="btn hvr-hover" href="#">Shop New</a></p> -->
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+        <div class="slides-navigation">
+            <a href="#" class="next"><i class="fa fa-angle-right" aria-hidden="true"
+                    style="position: relative;bottom: 8px;"></i></a>
+            <a href="#" class="prev"><i class="fa fa-angle-left" aria-hidden="true"
+                    style="position: relative;bottom: 8px;"></i></a>
+        </div>
+    </div>
+    <!-- End Slider -->
+
+    <div class="col-lg-12">
+        <h2 class="noo-sh-title-top text-center p-5"><span style="margin: auto;">Gallery</span></h2>
+    </div>
+    <div class="box-add-products">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-lg-3 col-md-3 col-sm-12 ">
+                    <div class="offer-box-products">
+                        <img class="img-fluid" src="/static/images/atq6.jpg" alt=""
+                            style="height: 200px; width: 100%;" />
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-12">
+                    <div class="offer-box-products">
+                        <img class="img-fluid" src="/static/images/atq7.jpg" alt=""
+                            style="height: 200px; width: 100%;" />
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-12">
+                    <div class="offer-box-products">
+                        <img class="img-fluid" src="/static/images/atq8.jpg" alt=""
+                            style="height: 200px; width: 100%;" />
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-12">
+                    <div class="offer-box-products">
+                        <img class="img-fluid" src="/static/images/atq9.jpg" alt=""
+                            style="height: 200px; width: 100%;" />
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-lg-3 col-md-3 col-sm-12">
+                    <div class="offer-box-products">
+                        <img class="img-fluid" src="/static/images/atq10.jpg" alt=""
+                            style="height: 200px; width: 100%;" />
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-12">
+                    <div class="offer-box-products">
+                        <img class="img-fluid" src="/static/images/atq11.jpg" alt=""
+                            style="height: 200px; width: 100%;" />
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-12">
+                    <div class="offer-box-products">
+                        <img class="img-fluid" src="/static/images/atq12.jpg" alt=""
+                            style="height: 200px; width: 100%;" />
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-12">
+                    <div class="offer-box-products">
+                        <img class="img-fluid" src="/static/images/atq13.jpg" alt=""
+                            style="height: 200px; width: 100%;" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-3 col-sm-12">
+                    <div class="offer-box-products">
+                        <img class="img-fluid" src="/static/images/atq14.jpg" alt=""
+                            style="height: 200px; width: 100%;" />
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-12">
+                    <div class="offer-box-products">
+                        <img class="img-fluid" src="/static/images/atq15.jpg" alt=""
+                            style="height: 200px; width: 100%;" />
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-12">
+                    <div class="offer-box-products">
+                        <img class="img-fluid" src="/static/images/atq16.jpg" alt=""
+                            style="height: 200px; width: 100%;" />
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-12">
+                    <div class="offer-box-products">
+                        <img class="img-fluid" src="/static/images/atq17.jpg" alt=""
+                            style="height: 200px; width: 100%;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><br><br><br><br>
+    </div>
+
+    <!-- Start Products  -->
+
+    <!-- <div class="container products-list" style="padding-top: 50px; padding-bottom: 50px;">
+            <div class="row">
+                <div class="col-lg-12">
+                        <h1 style="text-align: center;">ICONIC FASHION</h1>
+                </div>
+            </div>
+
+            <div class="row special-list" id="products">
+
+            </div>
+        </div><br><br><br><br> -->
+
+    <!-- End Products  -->
+
+    <!-- Start Blog  -->
+    <!-- <div class="latest-blog">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="title-all text-center">
+                        <h1>latest blog</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="row" id="blog">
+               
+            </div>
+        </div>
+    </div> -->
+    <!-- End Blog  -->
+
+
+    <!-- Start Instagram Feed  -->
+    <!-- <div class="col-lg-12">
+        <h2 class="noo-sh-title-top text-center P-3">GALLERY</span></h2>
+	</div>
+    <div class="instagram-box">
+        <div class="main-instagram owl-carousel owl-theme">
+            <div class="item">
+                <div class="ins-inner-box">
+                    <img src="/static/images/web/c4.jpg" alt="" style="width: 100%;
+                    height: 300px;">
+                   
+                </div>
+            </div>
+            <div class="item">
+                <div class="ins-inner-box">
+                    <img src="/static/images/web/kurtis1.jpg" alt="" style="width: 100%;
+                     height: 300px;">
+                  
+                </div>
+            </div>
+            <div class="item">
+                <div class="ins-inner-box">
+                    <img src="/static/images/web/t1.jpg" alt="" style= "width: 100%;
+                    height: 300px;">
+                
+                </div>
+            </div>
+            <div class="item">
+                <div class="ins-inner-box">
+                    <img src="/static/images/web/s1.jpg" alt="" style="width: 100%;
+                    height: 300px;">
+                   
+                </div>
+            </div>
+            <div class="item">
+                <div class="ins-inner-box">
+                    <img src="/static/images/web/s2.jpg" alt="" style="width: 100%;
+                    height: 300px;">
+                   
+                </div>
+            </div>
+            <div class="item">
+                <div class="ins-inner-box">
+                    <img src="/static/images/web/w3.webp" alt="" style="width: 100%;
+                    height: 300px;">
+                    
+                </div>
+            </div>
+            <div class="item">
+                <div class="ins-inner-box">
+                    <img src="/static/images/web/a1.jpg" alt="" style="width: 100%;
+                    height: 300px;">
+                                    
+                </div>
+            </div>
+            <div class="item">
+                <div class="ins-inner-box">
+                    <img src="/static/images/web/kurtis2.webp" alt="" style="width: 100%;
+                    height: 300px;">
+                    
+                </div>
+            </div>
+            <div class="item">
+                <div class="ins-inner-box">
+                    <img src="/static/images/web/t2.jpg" alt="" style="width: 100%;
+                    height: 300px;">
+                    
+                </div>
+            </div>
+            <div class="item">
+                <div class="ins-inner-box">
+                    <img src="/static/images/web/c7.jpg" alt="" style="width: 100%;
+                    height: 300px;">
+                   
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <!-- End Instagram Feed  -->
+
+
+    <!-- Start Footer  -->
+    <footer>
+        <div class="footer-main">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-top-box">
+
+                            <ul class="list-time">
+                                <li>Monday - Friday: 08.00am to 05.00pm</li>
+                                <li>Saturday: 10.00am to 08.00pm</li>
+                                <li>Sunday: <span>Closed</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-top-box">
+
+                            <h1 class="text-white">ELITE BIDS</h1>
+                            <p>We are Experts in Antiques, providing authentic treasures for your home.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-top-box">
+
+
+                            <div class="social-icons">
+                                <ul>
+                                    <li><a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i
+                                                class="fab fa-facebook" aria-hidden="true"></i></a></li>
+                                    <li><a href="https://www.twitter.com" target="_blank" aria-label="Twitter"><i
+                                                class="fab fa-twitter" aria-hidden="true"></i></a></li>
+                                    <li><a href="https://www.instagram.com" target="_blank" aria-label="LinkedIn"><i
+                                                class="fab fa-instagram" aria-hidden="true"></i></a></li>
+
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-widget">
+                            <h4>About </h4>
+                            <p>Welcome to where history comes alive through our curated collection of exquisite
+                                antiques. Since we have been dedicated to offering authentic, high-quality pieces that
+                                add timeless charm and elegance to any space. Each item in our collection tells a unique
+                                story, and we take pride in preserving the legacy of these treasures. Explore our
+                                selection and find the perfect piece to bring a touch of history into your home.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-link">
+                            <h4>Information</h4>
+                            <ul>
+                                <li><a href="/about/">About Us</a></li>
+                                <li><a href="/shop/">Shop</a></li>
+                                <li><a href="/cart/">Cart</a></li>
+                                <li><a href="/contact/">Contact Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-link-contact">
+                            <h4>Contact Us</h4>
+                            <ul>
+                                <li>
+                                    <p><i class="fas fa-map-marker-alt"></i>Address: RPD Circle, Belagum</p>
+                                </li>
+                                <li>
+                                    <p><i class="fas fa-phone-square"></i>Phone: <a href="tel:+1-888705770">+91 888 705
+                                            770</a></p>
+                                </li>
+                                <li>
+                                    <p><i class="fas fa-envelope"></i>Email: <a
+                                            href="mailto:contactinfo@gmail.com">ELITE BIDS@gmail.com</a></p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- End Footer  -->
+
+    <!-- Start copyright  -->
+    <div class="footer-copyright">
+        <p class="footer-company">All Rights Reserved. &copy; 2025 <a href="#">ELITE BIDS</a>
+    </div>
+    <!-- End copyright  -->
+
+    <a href="#" id="back-to-top" title="Back to top" style="display: none;">&uarr;</a>
+
+    <!-- ALL JS FILES -->
+    <script src="{% static 'web_js/jquery-3.2.1.min.js' %}"></script>
+    <script src="{% static 'web_js/popper.min.js' %}"></script>
+    <script src="{% static 'web_js/bootstrap.min.js' %}"></script>
+    <!-- ALL PLUGINS -->
+    <script src="{% static 'web_js/jquery.superslides.min.js' %}"></script>
+    <script src="{% static 'web_js/bootstrap-select.js' %}"></script>
+    <script src="{% static 'web_js/inewsticker.js' %}"></script>
+    <script src="{% static 'web_js/bootsnav.js' %}"></script>
+    <script src="{% static 'web_js/images-loded.min.js' %}"></script>
+    <script src="{% static 'web_js/isotope.min.js' %}"></script>
+    <script src="{% static 'web_js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'web_js/baguetteBox.min.js' %}"></script>
+    <script src="{% static 'web_js/form-validator.min.js' %}"></script>
+    <script src="{% static 'web_js/contact-form-script.js' %}"></script>
+    <script src="{% static 'web_js/custom.js' %}"></script>
+
+    <script type="text/javascript">
+        // getCategories();
+        getProducts();
+        getBlog();
+
+        // function getCategories() {
+
+        //     var formData = new FormData();
+        //     formData.append("csrfmiddlewaretoken", $('input[name=csrfmiddlewaretoken]').val());
+
+        //     $.ajax({
+
+        //       url: "/get_categories/",
+        //       type: "POST",
+        //       data: formData,
+        //       processData: false,
+        //       contentType: false,
+        //       success: function(response) {
+
+        //         for(var i = 0; i < response.length; i++) {
+
+        //             $("#Categories").append('<div class="col-lg-3 col-md-3 col-sm-12 col-xs-12" style="padding-left:24px"><div class="shop-cat-box"> <img class="img-fluid" src="{% static 'images/categories_img_02.jpg' %}" alt="" /> <a class="btn hvr-hover" href="#">'+response[i].ca_name+'</a></div></div>');
+        //         }
+
+        //       }
+
+        //     });
+        // }
+
+        function getProducts() {
+
+            var formData = new FormData();
+            formData.append("csrfmiddlewaretoken", $('input[name=csrfmiddlewaretoken]').val());
+
+            $.ajax({
+
+                url: "/get_products/",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+
+                    for (var i = 0; i < response.length; i++) {
+                        var imgSub = response[i].ap_image.substring(8);
+                        if (response[i].ap_role == "Vendor") {
+
+                            $("#products").append('<div class="col-sm-3 special-grid best-seller" style="position: relative; top: 257px !important; margin-bottom: 50px;"><div class="products-single fix" style=""><div class="box-img-hover" style="width: 100%;height: 144px;"><div class="type-lb"><p class="sale">New</p></div> <img src="{{baseURL}}' + imgSub + '" class="img-fluid" alt="Image"><div class="mask-icon"> <a class="cart" href="/product_detail/?id=' + response[i].ap_id + '">View Details</a></div></div><div class="why-text"><h4>' + response[i].ap_name + '</h4><h5>₹' + response[i].ap_retail_rate + '</h5></div></div></div>');
+                        }
+                    }
+
+                }
+
+            });
+        }
+
+        function getBlog() {
+
+            var formData = new FormData();
+            formData.append("csrfmiddlewaretoken", $('input[name=csrfmiddlewaretoken]').val());
+
+            $.ajax({
+
+                url: "/get_data/blog/",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+
+                    for (var i = 0; i < response.length; i++) {
+                        var imgSub = response[i].bl_image.substring(8);
+                        var blog_content = response[i].bl_content.substring(0, 300);
+
+
+                        $("#blog").append('<div class="col-md-6 col-lg-4 col-xl-4"><div class="blog-box"><div class="blog-img"> <img class="img-fluid" src="{{baseURL}}' + imgSub + '" alt="" / style="width: 100%; height: 251px;"></div><div class="blog-content"><div class="title-blog"><h3>' + response[i].bl_title + '</h3><p>' + blog_content + '.....</p></div><ul class="option-blog"><li><a href="/blog_detail/?id=' + response[i].bl_id + '"><i class="fas fa-eye"></i></a></li></ul></div></div></div>');
+                    }
+
+                }
+
+            });
+        }
+    </script>
+</body>
+
+</html>

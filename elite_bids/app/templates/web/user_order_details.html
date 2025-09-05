@@ -1,0 +1,336 @@
+{% load static %}
+{% csrf_token %}
+<!DOCTYPE html>
+<html lang="en">
+<!-- Basic -->
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Site Metas -->
+    <title>ELITE BIDS</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/bootstrap.min.css' %}">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/style.css' %}">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/responsive.css' %}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/custom.css' %}">
+
+</head>
+
+<body>
+  <!-- Start Main Top -->
+    <header class="main-header">
+        <!-- Start Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light navbar-default bootsnav" style="height: 75px;">
+            <div class="container">
+                <!-- Start Header Navigation -->
+                <div class="navbar-header">
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-menu" aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa fa-bars"></i>
+                    </button>
+                    <a class="navbar-brand" href="/web_index/"><h2 style="font-weight: bolder;">ELITE BIDS</h2></a>
+                </div>
+                <!-- End Header Navigation -->
+
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                 <div class="collapse navbar-collapse" id="navbar-menu">
+                    <ul class="nav navbar-nav ml-auto" data-in="fadeInDown" data-out="fadeOutUp">
+                        <li class="nav-item"><a class="nav-link" href="/web_index/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/about/">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/shop/">SHOP</a></li>
+                        <!-- <li class="nav-item"><a class="nav-link" href="/web_blog/">Blog</a></li> -->
+                        <li class="nav-item"><a class="nav-link" href="/contact/">Contact Us</a></li>
+                        <li class="nav-item active"><a class="nav-link" href="/user_order_details/">Order Details</a></li>
+                    </ul>
+                </div>
+                <!-- /.navbar-collapse -->
+
+                <!-- Start Atribute Navigation -->
+              <div class="attr-nav">
+                    <ul>
+                        <li class="">
+                            <a href="/cart/">
+                                <i class="fa fa-shopping-bag" style="font-size: 30px; padding-bottom: 5px; padding-left: 25px;"></i>
+
+                               
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- End Atribute Navigation -->
+            </div>
+            <!-- Start Side Menu -->
+            
+            <!-- End Side Menu -->
+        </nav>
+        <!-- End Navigation -->
+    </header>
+    <!-- End Main Top -->
+
+    <!-- Start Top Search -->
+    <div class="top-search">
+        <div class="container">
+            <div class="input-group">
+                <span class="input-group-addon"><i class="fa fa-search"></i></span>
+                <input type="text" class="form-control" placeholder="Search">
+                <span class="input-group-addon close-search"><i class="fa fa-times"></i></span>
+            </div>
+        </div>
+    </div>
+    <!-- End Top Search -->
+
+    <!-- Start All Title Box -->
+    <div class="all-title-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>Order Details</h2>
+                    <!-- <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Order</a></li>
+                        <li class="breadcrumb-item active">Order Details </li>
+                    </ul> -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End All Title Box -->
+    <!-- Start Cart  -->
+    <div class="cart-box-main">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="table-main table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>SI NO</th>
+                                    <th>Images</th>
+                                    <th>Quantity</th>
+                                    <th>Product Name</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartTable">
+                               
+                            </tbody>
+                        </table>
+
+                        <b>Total </b> <span id="totalAmount">₹0.00</span>
+                    </div>
+
+                    <div class="table-main table-responsive" style="display: none;">
+
+                        <table id="tablePrintHeader">
+                            <tr>
+                                <th style="font-size: 40px;" id="txtHead">Tax Invoice</th>
+                            </tr>
+                        </table>
+
+                        <table class="table" id="tablePrintBody">
+                            <thead>
+                                <tr>
+                                    <th>SI NO</th>
+                                    <th>Quantity</th>
+                                    <th>Product Name</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="printTable">
+                               
+                            </tbody>
+                        </table>
+                        <span id="printTotal"><b>Total </b> <span id="totalAmount1">₹0.00</span></span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row my-5">
+                <div class="col-lg-8 col-sm-12"></div>
+                
+                <!-- <div class="col-12 d-flex shopping-box"><a href="/web_index/" class="ml-auto btn hvr-hover" id="shopping">Continue Shopping</a> </div> -->
+                <div class="col-12 d-flex shopping-box"><a class="ml-auto btn hvr-hover" id="btnPrint" style="color: white;">Print</a></div>
+            </div>
+
+        </div>
+    </div>
+    <!-- End Cart -->
+
+    <!--//checkout-->
+    
+  <!-- Start Footer  -->
+  <footer>
+    <div class="footer-main">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                    <div class="footer-top-box">
+                        
+                        <ul class="list-time">
+                            <li>Monday - Friday: 08.00am to 05.00pm</li> 
+                            <li>Saturday: 10.00am to 08.00pm</li> 
+                            <li>Sunday: <span>Closed</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                    <div class="footer-top-box">
+                    
+                        <h1 class="text-white">ELITE BIDS</h1>
+                        <p>We are Experts in Antiques, providing authentic treasures for your home.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                    <div class="footer-top-box">
+                
+                    
+                        <div class="social-icons">
+                            <ul>
+                                <li><a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a></li>
+                                <li><a href="https://www.twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
+                                <li><a href="https://www.instagram.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                                
+                            </ul>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                    <div class="footer-widget">
+                        <h4>About </h4>
+                      <p>Welcome to where history comes alive through our curated collection of exquisite antiques. Since we have been dedicated to offering authentic, high-quality pieces that add timeless charm and elegance to any space. Each item in our collection tells a unique story, and we take pride in preserving the legacy of these treasures. Explore our selection and find the perfect piece to bring a touch of history into your home.</p>  						 							
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                    <div class="footer-link">
+                        <h4>Information</h4>
+                        <ul>
+                            <li><a href="/about/">About Us</a></li>
+                            <li><a href="/shop/">Shop</a></li>
+                            <li><a href="/cart/">Cart</a></li>
+                            <li><a href="/contact/">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                    <div class="footer-link-contact">
+                        <h4>Contact Us</h4>
+                        <ul>
+                            <li>
+                                <p><i class="fas fa-map-marker-alt"></i>Address: RPD Circle, Belagum</p>
+                            </li>
+                            <li>
+                                <p><i class="fas fa-phone-square"></i>Phone: <a href="tel:+1-888705770">+91 888 705 770</a></p>
+                            </li>
+                            <li>
+                                <p><i class="fas fa-envelope"></i>Email: <a href="mailto:contactinfo@gmail.com">ELITE BIDS@gmail.com</a></p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- End Footer  -->
+<div class="footer-copyright">
+    <p class="footer-company">All Rights Reserved. &copy; 2024 <a href="#">ELITE BIDS</a>
+</div>
+    <!-- End copyright  -->
+
+    <a href="#" id="back-to-top" title="Back to top" style="display: none;">&uarr;</a>
+
+    <!-- ALL JS FILES -->
+    <script src="{% static 'web_js/jquery-3.2.1.min.js' %}"></script>
+    <script src="{% static 'web_js/popper.min.js' %}"></script>
+    <script src="{% static 'web_js/bootstrap.min.js' %}"></script>
+    <!-- ALL PLUGINS -->
+    <script src="{% static 'web_js/jquery.superslides.min.js' %}"></script>
+    <script src="{% static 'web_js/bootstrap-select.js' %}"></script>
+    <script src="{% static 'web_js/inewsticker.js' %}"></script>
+    <script src="{% static 'web_js/bootsnav.js' %}"></script>
+    <script src="{% static 'web_js/images-loded.min.js' %}"></script>
+    <script src="{% static 'web_js/isotope.min.js' %}"></script>
+    <script src="{% static 'web_js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'web_js/baguetteBox.min.js' %}"></script>
+    <script src="{% static 'web_js/form-validator.min.js' %}"></script>
+    <script src="{% static 'web_js/contact-form-script.js' %}"></script>
+    <script src="{% static 'web_js/custom.js' %}"></script>
+    <script src="{% static 'web_js/print.js' %}"></script>
+
+    <script type="text/javascript">
+        getUserOrderDetails();
+        function getUserOrderDetails() {
+
+            var formData = new FormData();
+            formData.append("csrfmiddlewaretoken", $('input[name=csrfmiddlewaretoken]').val());
+
+            $.ajax({
+
+              url: "/get_user_order_details/",
+              type: "POST",
+              data: formData,
+              processData: false,
+              contentType: false,
+              success: function(response) {
+                var lclTotalAmt = 0;
+                for(var i = 0; i < response.length; i++) {
+                    var j = i + 1;
+                    var imgSub = response[i].ps_image.substring(8);
+                    // alert(imgSub);
+                    $("#cartTable").append('<tr class="rem1"><td class="invert td1">'+j+'</td><td class="invert-image td1"> <img src="'+response[i].ps_image+'" height="100" width="100" alt=" " class="img-responsive"></td><td class="invert td1" ><div class="quantity"><div class="quantity-select"><div class="entry value"> <span>'+response[i].ps_weight+'</span></div></div></div></td><td class="invert td1">'+response[i].ps_product_name+'</td><td class="invert td1">₹'+response[i].ps_price+'</td><td class="invert td1">₹'+response[i].ps_total_amt+'</td></tr>');
+
+                    $("#printTable").append('<tr class="rem1"><td class="invert td1">'+j+'</td><td class="invert td1"><div class="quantity"><div class="quantity-select"><div class="entry value"> <span>'+response[i].ps_weight+'</span></div></div></div></td><td class="invert td1">'+response[i].ps_product_name+'</td><td class="invert td1">₹'+response[i].ps_price+'</td><td class="invert td1">₹'+response[i].ps_total_amt+'</td></tr>');
+
+                    lclTotalAmt = lclTotalAmt + parseInt(response[i].ps_total_amt);
+
+                }
+                $("#totalAmount").text("₹"+lclTotalAmt);
+                $("#totalAmount1").text("₹"+lclTotalAmt);
+              }
+
+            });
+
+        }
+
+        $(document).on("click", "#btnPrint", function (e) {
+
+            $("#tablePrintHeader, #tablePrintBody, #printTotal").printThis({
+                debug: true,               // show the iframe for debugging
+                importCSS: true,            // import page CSS
+                importStyle: true,          // import style tags
+                printContainer: true,       // grab outer container as well as the contents of the selector
+                loadCSS:"{% static 'web_css/print.css' %}", // path to additional css file - use an array [] for multiple
+                pageTitle: "TAX INVOICE",   // add title to print page
+                removeInline: true,         // remove all inline styles from print elements
+                printDelay: 300,            // variable print delay; depending on complexity a higher value may be necessary
+                base: true,                
+                footer: "",                 // prefix to html
+                formValues: true            // preserve input/form values
+            });            
+        });
+    </script>
+
+</body>
+
+</html>

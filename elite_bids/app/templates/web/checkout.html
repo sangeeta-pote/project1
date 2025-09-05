@@ -1,0 +1,620 @@
+{% load static %}
+{% csrf_token %}
+<!DOCTYPE html>
+<html lang="en">
+<!-- Basic -->
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Site Metas -->
+    <title>ELITE BIDS</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/bootstrap.min.css' %}">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/style.css' %}">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/responsive.css' %}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/custom.css' %}">
+
+</head>
+
+<body>
+    <!-- Start Main Top -->
+
+
+    <!-- Start Main Top -->
+    <header class="main-header">
+        <!-- Start Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light navbar-default bootsnav" style="height: 75px;">
+            <div class="container">
+                <!-- Start Header Navigation -->
+                <div class="navbar-header">
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-menu"
+                        aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <a class="navbar-brand" href="/web_index/">
+                        <h2 style="font-weight: bolder;">ELITE BIDS</h2>
+                    </a>
+                </div>
+                <!-- End Header Navigation -->
+
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                <div class="collapse navbar-collapse" id="navbar-menu">
+                    <ul class="nav navbar-nav ml-auto" data-in="fadeInDown" data-out="fadeOutUp">
+                        <li class="nav-item "><a class="nav-link" href="/web_index/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/about/">About Us</a></li>
+                        <li class="nav-item active"><a class="nav-link" href="/shop/">SHOP</a></li>
+                        <!-- <li class="nav-item"><a class="nav-link" href="/web_blog/">Blog</a></li> -->
+                        <li class="nav-item"><a class="nav-link" href="/contact/">Contact Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/user_order_details/">Order Details</a></li>
+                    </ul>
+                </div>
+                <!-- /.navbar-collapse -->
+
+                <!-- Start Atribute Navigation -->
+                <div class="attr-nav">
+                    <ul>
+                        <li class="">
+                            <a href="/cart/">
+                                <i class="fa fa-shopping-bag"
+                                    style="font-size: 30px; padding-bottom: 5px; padding-left: 25px;"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- End Atribute Navigation -->
+            </div>
+            <!-- End Side Menu -->
+        </nav>
+        <!-- End Navigation -->
+    </header>
+    <!-- End Main Top -->
+
+    <!-- Start Top Search -->
+    <div class="top-search">
+        <div class="container">
+            <div class="input-group">
+                <span class="input-group-addon"><i class="fa fa-search"></i></span>
+                <input type="text" class="form-control" placeholder="Search">
+                <span class="input-group-addon close-search"><i class="fa fa-times"></i></span>
+            </div>
+        </div>
+    </div>
+    <!-- End Top Search -->
+
+    <!-- Start All Title Box -->
+    <div class="all-title-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>Checkout</h2>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End All Title Box -->
+
+    <input type="hidden" id="productImage">
+    <input type="hidden" id="productQTY">
+    <input type="hidden" id="productName">
+    <input type="hidden" id="productPrice">
+    <input type="hidden" id="productTotal">
+    <input type="hidden" id="productVendor">
+
+    <!-- Start Cart  -->
+    <div class="cart-box-main">
+        <div class="container">
+            <div class="row new-account-login">
+
+            </div>
+            <input type="hidden" name="" id="txtProductName" value="">
+            <div class="row">
+
+                <div class="col-sm-12 col-lg-12 mb-3">
+                    <div class="row">
+
+
+                        <div class="col-md-12 col-lg-12">
+                            <div class="order-box">
+                                <div class="title-left">
+                                    <h3>Your order</h3>
+                                </div>
+
+                                <!-- Start Cart  -->
+                                <div class="cart-box-main">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="table-main table-responsive">
+                                                    <table class="table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>SI NO</th>
+                                                                <th>Images</th>
+                                                                <th>Quantity</th>
+                                                                <th>Product Name</th>
+                                                                <th>Price</th>
+                                                                <th>Total</th>
+
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="cartTable">
+
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <!-- End Cart -->
+                                <div style="text-align: right;">
+                                    <b>Total </b> <span id="totalAmount">₹0.00</span>
+                                </div>
+                                <hr>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="col-sm-12 col-lg-12 mb-3">
+                    <div class="checkout-address">
+                        <div class="title-left">
+                            <h3>Billing address</h3>
+                        </div>
+                        <form class="needs-validation" novalidate>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label for="firstName">First name *</label>
+                                    <input type="text" class="form-control" id="txtName" placeholder="" value=""
+                                        required>
+                                    <div class="invalid-feedback"> Valid first name is required. </div>
+                                </div>
+                                <!--   <div class="col-md-6 mb-3">
+                                    <label for="lastName">Last name *</label>
+                                    <input type="text" class="form-control" id="lastName" placeholder="" value="" required>
+                                    <div class="invalid-feedback"> Valid last name is required. </div>
+                                </div> -->
+                            </div>
+                            <div class="mb-3">
+                                <label for="Mobile no">Mobile No *</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="txtMobileNo" placeholder="" required>
+                                    <div class="invalid-feedback" style="width: 100%;"> Your Mobile No is required.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email">Email Address *</label>
+                                <input type="email" class="form-control" id="txtEmail" placeholder="">
+                                <div class="invalid-feedback"> Please enter a valid email address for shipping updates.
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="address">Address *</label>
+                                <input type="text" class="form-control" id="txtAddress" placeholder="" required>
+                                <div class="invalid-feedback"> Please enter your shipping address. </div>
+                            </div>
+                            <!--    <div class="mb-3">
+                                <label for="address2">Address 2 *</label>
+                                <input type="text" class="form-control" id="address2" placeholder=""> </div>
+                            <div class="row">
+                               
+                                <div class="col-md-3 mb-3">
+                                    <label for="zip">Zip *</label>
+                                    <input type="text" class="form-control" id="zip" placeholder="" required>
+                                    <div class="invalid-feedback"> Zip code required. </div>
+                                </div>
+                            </div> -->
+
+                            <button type="button" id="btn_submit" class="ml-auto btn hvr-hover">Make a Payment</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <!-- End Cart -->
+
+    <!-- Start Footer  -->
+    <footer>
+        <div class="footer-main">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-top-box">
+
+                            <ul class="list-time">
+                                <li>Monday - Friday: 08.00am to 05.00pm</li>
+                                <li>Saturday: 10.00am to 08.00pm</li>
+                                <li>Sunday: <span>Closed</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-top-box">
+
+                            <h1 class="text-white">ELITE BIDS</h1>
+                            <p>We are Experts in Antiques, providing authentic treasures for your home.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-top-box">
+
+
+                            <div class="social-icons">
+                                <ul>
+                                    <li><a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i
+                                                class="fab fa-facebook" aria-hidden="true"></i></a></li>
+                                    <li><a href="https://www.twitter.com" target="_blank" aria-label="Twitter"><i
+                                                class="fab fa-twitter" aria-hidden="true"></i></a></li>
+                                    <li><a href="https://www.instagram.com" target="_blank" aria-label="LinkedIn"><i
+                                                class="fab fa-instagram" aria-hidden="true"></i></a></li>
+
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-widget">
+                            <h4>About </h4>
+                            <p>Welcome to where history comes alive through our curated collection of exquisite
+                                antiques. Since we have been dedicated to offering authentic, high-quality pieces that
+                                add timeless charm and elegance to any space. Each item in our collection tells a unique
+                                story, and we take pride in preserving the legacy of these treasures. Explore our
+                                selection and find the perfect piece to bring a touch of history into your home.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-link">
+                            <h4>Information</h4>
+                            <ul>
+                                <li><a href="/about/">About Us</a></li>
+                                <li><a href="/shop/">Shop</a></li>
+                                <li><a href="/cart/">Cart</a></li>
+                                <li><a href="/contact/">Contact Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-link-contact">
+                            <h4>Contact Us</h4>
+                            <ul>
+                                <li>
+                                    <p><i class="fas fa-map-marker-alt"></i>Address: RPD Circle, Belagum</p>
+                                </li>
+                                <li>
+                                    <p><i class="fas fa-phone-square"></i>Phone: <a href="tel:+1-888705770">+91 888 705
+                                            770</a></p>
+                                </li>
+                                <li>
+                                    <p><i class="fas fa-envelope"></i>Email: <a
+                                            href="mailto:contactinfo@gmail.com">ELITE BIDS@gmail.com</a></p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- End Footer  -->
+    <!-- Start copyright  -->
+    <div class="footer-copyright">
+        <p class="footer-company">All Rights Reserved. &copy; 2024 <a href="#">ELITE BIDS</a>
+    </div>
+    <!-- End copyright  -->
+
+    <a href="#" id="back-to-top" title="Back to top" style="display: none;">&uarr;</a>
+
+    <script src="{% static 'web_js/jquery-3.2.1.min.js' %}"></script>
+    <script src="{% static 'web_js/popper.min.js' %}"></script>
+    <script src="{% static 'web_js/bootstrap.min.js' %}"></script>
+    <!-- ALL PLUGINS -->
+    <script src="{% static 'web_js/jquery.superslides.min.js' %}"></script>
+    <script src="{% static 'web_js/bootstrap-select.js' %}"></script>
+    <script src="{% static 'web_js/inewsticker.js' %}"></script>
+    <script src="{% static 'web_js/bootsnav.js' %}"></script>
+    <script src="{% static 'web_js/images-loded.min.js' %}"></script>
+    <script src="{% static 'web_js/isotope.min.js' %}"></script>
+    <script src="{% static 'web_js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'web_js/baguetteBox.min.js' %}"></script>
+    <script src="{% static 'web_js/form-validator.min.js' %}"></script>
+    <script src="{% static 'web_js/contact-form-script.js' %}"></script>
+    <script src="{% static 'web_js/custom.js' %}"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+
+    <script type="text/javascript">
+
+        var lclTotalAmt = 0;
+        var j = 0;
+
+
+        function getCart() {
+
+            var formData = new FormData();
+            formData.append("csrfmiddlewaretoken", $('input[name=csrfmiddlewaretoken]').val());
+
+            $.ajax({
+
+                url: "/get_cart/",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+
+                    for (var i = 0; i < response.length; i++) {
+                        $("#txtProductName").val(response[i].ct_name);
+
+                        j = i + 1;
+                        var imgSub = response[i].ct_image.substring(3);
+                        $("#cartTable").append('<tr class="rem1"><td class="invert">' + j + '</td><td class="invert-image"> <img src="{{baseURL}}' + imgSub + '" height="100" width="100" alt=" " class="img-responsive"></td><td class="invert"><div class="quantity"><div class="quantity-select"><div class="entry value"> <span>' + response[i].ct_weight + '</span></div></div></div></td><td class="invert">' + response[i].ct_name + '</td><td class="invert">₹' + response[i].ct_price + '</td><td class="invert">₹' + response[i].ct_total_amount + '</td></tr>');
+                        // lclTotalCart = response[i].ct_total_amount;
+                        lclTotalAmt = lclTotalAmt + response[i].ct_total_amount;
+
+                        if ($("#productImage").val() == "") {
+                            $("#productImage").val(imgSub)
+                        } else {
+                            $("#productImage").val($("#productImage").val() + "<>" + imgSub);
+                        }
+
+                        if ($("#productQTY").val() == "") {
+                            $("#productQTY").val(response[i].ct_weight)
+                        } else {
+                            $("#productQTY").val($("#productQTY").val() + "<>" + response[i].ct_weight);
+                        }
+
+                        if ($("#productName").val() == "") {
+                            $("#productName").val(response[i].ct_name)
+                        } else {
+                            $("#productName").val($("#productName").val() + "<>" + response[i].ct_name);
+                        }
+
+                        if ($("#productPrice").val() == "") {
+                            $("#productPrice").val(response[i].ct_price)
+                        } else {
+                            $("#productPrice").val($("#productPrice").val() + "<>" + response[i].ct_price);
+                        }
+
+                        if ($("#productTotal").val() == "") {
+                            $("#productTotal").val(response[i].ct_total_amount)
+                        } else {
+                            $("#productTotal").val($("#productTotal").val() + "<>" + response[i].ct_total_amount);
+                        }
+
+                        if ($("#productVendor").val() == "") {
+                            $("#productVendor").val(response[i].ct_created_by)
+                        } else {
+                            $("#productVendor").val($("#productVendor").val() + "<>" + response[i].ct_created_by);
+                        }
+
+                    }
+                    $("#totalAmount").text("₹" + lclTotalAmt);
+                }
+
+            });
+
+        }
+
+        function getBuyNowURLProduct() {
+
+            var formData = new FormData();
+            formData.append("csrfmiddlewaretoken", $('input[name=csrfmiddlewaretoken]').val());
+
+            var url = window.location.href;
+            var count = window.location.href.length;
+            var mainValue = url.substring(count, count - 1);
+
+            $.ajax({
+
+                url: "/get_buy_now_url/",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    // var lclTotalAmt = 0;
+                    for (var i = 0; i < response.length; i++) {
+                        j = j + 1;
+                        var imgSub = response[i].ap_image.substring(8);
+                        $("#cartTable").append('<tr class="rem1"><td class="invert">' + j + '</td><td class="invert-image"> <img src="{{baseURL}}' + imgSub + '" height="100" width="100" alt=" " class="img-responsive"></td><td class="invert"><div class="quantity"><div class="quantity-select"><div class="entry value"> <span>' + mainValue + '</span></div></div></div></td><td class="invert">' + response[i].ap_name + '</td><td class="invert">₹' + response[i].ap_retail_rate + '</td><td class="invert">₹' + response[i].ap_retail_rate * mainValue + '</td></tr>');
+                        // lclTotalCart = response[i].ct_total_amount;
+                        lclTotalAmt = lclTotalAmt + parseFloat(response[i].ap_retail_rate * mainValue);
+
+                        if ($("#productImage").val() == "") {
+                            $("#productImage").val(imgSub)
+                        } else {
+                            $("#productImage").val($("#productImage").val() + "<>" + imgSub);
+                        }
+
+                        if ($("#productQTY").val() == "") {
+                            $("#productQTY").val(mainValue)
+                        } else {
+                            $("#productQTY").val($("#productQTY").val() + "<>" + mainValue);
+                        }
+
+                        if ($("#productName").val() == "") {
+                            $("#productName").val(response[i].ap_name)
+                        } else {
+                            $("#productName").val($("#productName").val() + "<>" + response[i].ap_name);
+                        }
+
+                        if ($("#productPrice").val() == "") {
+                            $("#productPrice").val(response[i].ap_retail_rate)
+                        } else {
+                            $("#productPrice").val($("#productPrice").val() + "<>" + response[i].ap_retail_rate);
+                        }
+
+                        if ($("#productTotal").val() == "") {
+                            $("#productTotal").val(parseFloat(response[i].ap_retail_rate * mainValue))
+                        } else {
+                            $("#productTotal").val($("#productTotal").val() + "<>" + parseFloat(response[i].ap_retail_rate * mainValue));
+                        }
+
+                        if ($("#productVendor").val() == "") {
+                            $("#productVendor").val(response[i].ap_created_by)
+                        } else {
+                            $("#productVendor").val($("#productVendor").val() + "<>" + response[i].ap_created_by);
+                        }
+
+                    }
+                    $("#totalAmount").text("₹" + lclTotalAmt);
+                }
+
+            });
+
+        }
+
+        getCart();
+        getBuyNowURLProduct();
+
+        $(document).ready(function () {
+
+
+            $("#btn_submit").click(function (e) {
+                //verification
+                if ($("#txtName").val().trim().length < 1) {
+                    alert("Please Enter Full Name");
+                    $("#txtName").focus();
+                    return false;
+                }
+
+                if ($("#txtMobileNo").val().trim().length < 10) {
+                    alert("Please Enter Mobile number");
+                    $("#txtMobileNo").focus();
+                    return false;
+                }
+
+                if ($("#txtEmail").val().trim().length < 1) {
+                    alert("Please Enter Email");
+                    $("#txtEmail").focus();
+                    return false;
+                }
+
+                if ($("#txtAddress").val().trim().length < 1) {
+                    alert("Please Enter Address");
+                    $("#txtAddress").focus();
+                    return false;
+                }
+
+                var d = new Date();
+                var date = d.getDate();
+
+                var d = new Date();
+                var month = d.getMonth() + 1;
+
+                var d = new Date();
+                var year = d.getFullYear();
+
+                var lclDate = date + "-" + month + "-" + year;
+
+                var formData = new FormData();
+
+                formData.append("csrfmiddlewaretoken", $('input[name=csrfmiddlewaretoken]').val());
+                formData.append("txtName", $("#txtName").val());
+                formData.append("txtMobileNo", $("#txtMobileNo").val());
+                formData.append("txtEmail", $("#txtEmail").val());
+                formData.append("txtAddress", $("#txtAddress").val());
+                formData.append("txtDate", lclDate);
+                formData.append("txtProductName", $("#txtProductName").val());
+                var lclTotalAmt = ($("#totalAmount").text().trim()).substring(1);
+                formData.append("totalAmt", lclTotalAmt);
+
+                formData.append("productImage", $("#productImage").val());
+                formData.append("productQTY", $("#productQTY").val());
+                formData.append("productName", $("#productName").val());
+                formData.append("productPrice", $("#productPrice").val());
+                formData.append("productTotal", $("#productTotal").val());
+                formData.append("productVendor", $("#productVendor").val());
+
+                formData.append("action", "order");
+
+                $.ajax({
+                    beforeSend: function () {
+                        // $(".btn .spinner-border").show();
+                        $("#continue_button").attr("disabled", true);
+                    },
+                    url: "/checkout/payment/",
+                    type: "POST",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (result) {
+                        payment(lclTotalAmt);
+                    },
+                    error: function (request, error) {
+                        console.error(error);
+                    },
+                    complete: function () {
+                        // $(".btn .spinner-border").hide();
+                        $("#continue_button").attr("disabled", false);
+                    },
+                });
+            });
+
+        });
+
+        function payment(amount) {
+
+            var totalAmount = amount;
+            var options = {
+                "key": "rzp_test_aKbqVbQ3Ciq9KZ",
+                // rzp_live_fAt71isKlJSzhX
+                "amount": (totalAmount * 100), // 2000 paise = INR 20
+                "name": "GARMENTS",
+                "description": "Payment",
+                // "image": "https://www.w3adda.com/wp-content/uploads/2019/07/w3a-fb-dp.png",
+                // "image": "http://buddhapages.co.in/public/favicon.ico",
+                "handler": function (response) {
+                    // alert(response.razorpay_payment_id);
+                    // submitRegDetails(response.razorpay_payment_id);
+                    window.location.href = '/pay_success?name=' + $("#txtName").val() + '&email=' + $("#txtEmail").val() + '&mobile=' + $("#txtMobileNo").val() + '&amount=' + amount + '&transaction_id=' + response.razorpay_payment_id;
+
+                },
+                "prefill": {
+                    "contact": $("#txtMobileNo").val(),
+                    "email": $("#txtEmail").val(),
+                },
+
+                "theme": {
+                    "color": "#4caf50"
+                }
+            };
+            var rzp1 = new Razorpay(options);
+            rzp1.open();
+            // preventDefault();
+            // });
+
+        }
+
+    </script>
+</body>
+
+</html>

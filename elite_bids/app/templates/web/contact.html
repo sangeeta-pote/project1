@@ -1,0 +1,426 @@
+{% load static %}
+{% csrf_token %}
+<!DOCTYPE html>
+<html lang="en">
+<!-- Basic -->
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Site Metas -->
+    <title>ELITE BIDS</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/bootstrap.min.css' %}">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/style.css' %}">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/responsive.css' %}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'web_css/custom.css' %}">
+
+
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+
+<body>
+    <!-- Start Main Top -->
+    <header class="main-header">
+        <!-- Start Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light navbar-default bootsnav" style="height: 75px;">
+            <div class="container">
+                <!-- Start Header Navigation -->
+                <div class="navbar-header">
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-menu"
+                        aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <a class="navbar-brand" href="/web_index/">
+                        <h2 style="font-weight: bolder;">ELITE BIDS</h2>
+                    </a>
+                </div>
+                <!-- End Header Navigation -->
+
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                <div class="collapse navbar-collapse" id="navbar-menu">
+                    <ul class="nav navbar-nav ml-auto" data-in="fadeInDown" data-out="fadeOutUp">
+                        <li class="nav-item"><a class="nav-link" href="/web_index/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/about/">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/shop/">SHOP</a></li>
+                        <li class="nav-item active"><a class="nav-link" href="/contact/">Contact Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/my_request/">Order Details</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/web_login/">Login</a></li>
+                    </ul>
+                </div>
+                <!-- /.navbar-collapse -->
+
+            </div>
+            <!-- Start Side Menu -->
+            <div class="side">
+                <a href="#" class="close-side"><i class="fa fa-times"></i></a>
+                <li class="cart-box">
+                    <ul class="cart-list">
+                        <li>
+                            <a href="#" class="photo"><img src="{% static 'images/img-pro-01.jpg' %}" class="cart-thumb"
+                                    alt="" /></a>
+                            <h6><a href="#">Delica omtantur </a></h6>
+                            <p>1x - <span class="price">$80.00</span></p>
+                        </li>
+                        <li>
+                            <a href="#" class="photo"><img src="{% static 'images/img-pro-02.jpg' %}" class="cart-thumb"
+                                    alt="" /></a>
+                            <h6><a href="#">Omnes ocurreret</a></h6>
+                            <p>1x - <span class="price">$60.00</span></p>
+                        </li>
+                        <li>
+                            <a href="#" class="photo"><img src="{% static 'images/img-pro-03.jpg' %}" class="cart-thumb"
+                                    alt="" /></a>
+                            <h6><a href="#">Agam facilisis</a></h6>
+                            <p>1x - <span class="price">$40.00</span></p>
+                        </li>
+                        <li class="total">
+                            <a href="#" class="btn btn-default hvr-hover btn-cart">VIEW CART</a>
+                            <span class="float-right"><strong>Total</strong>: $180.00</span>
+                        </li>
+                    </ul>
+                </li>
+            </div>
+            <!-- End Side Menu -->
+        </nav>
+        <!-- End Navigation -->
+    </header>
+    <!-- End Main Top -->
+
+    <!-- Start Top Search -->
+    <div class="top-search">
+        <div class="container">
+            <div class="input-group">
+                <span class="input-group-addon"><i class="fa fa-search"></i></span>
+                <input type="text" class="form-control" placeholder="Search">
+                <span class="input-group-addon close-search"><i class="fa fa-times"></i></span>
+            </div>
+        </div>
+    </div>
+    <!-- End Top Search -->
+
+    <!-- Start All Title Box -->
+    <div class="all-title-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>Contact Us</h2>
+                    <!-- <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active"> Contact Us </li>
+                    </ul> -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End All Title Box -->
+
+    <!-- Start Contact Us  -->
+    <div class="contact-box-main">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-sm-12">
+                    <div class="contact-form-right">
+                        <h2>GET IN TOUCH</h2>
+                        <form>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" id="txtName" name="name"
+                                            placeholder="Your Name" required data-error="Please enter your name">
+                                        <div class="help-block with-errors"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <input type="text" placeholder="Your Email" id="txtEmail" class="form-control"
+                                            name="name" required data-error="Please enter your email">
+                                        <div class="help-block with-errors"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" id="txtSubject" name="name"
+                                            placeholder="Subject" required data-error="Please enter your Subject">
+                                        <div class="help-block with-errors"></div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <textarea class="form-control" id="txtMessage" placeholder="Your Message"
+                                            rows="4" data-error="Write your message" required></textarea>
+                                        <div class="help-block with-errors"></div>
+                                    </div>
+                                    <div class="submit-button text-center">
+                                        <button class="btn hvr-hover" id="btn_submit" type="submit">Send
+                                            Message</button>
+                                        <div id="msgSubmit" class="h3 text-center hidden"></div>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-12">
+                    <div class="contact-info-left">
+                        <h2>CONTACT INFO</h2>
+                        <p>"Get in touch with us at ELITE BIDS for any inquiries, support, or feedback – we're here to
+                            help!" </p>
+                        <ul>
+                            <li>
+                                <p><i class="fas fa-map-marker-alt"></i>Address: RPD Circle ,<br> Belagum </p>
+                            </li>
+                            <li>
+                                <p><i class="fas fa-phone-square"></i>Phone: <a href="tel:+1-888705770">+1-888 705
+                                        770</a></p>
+                            </li>
+                            <li>
+                                <p><i class="fas fa-envelope"></i>Email: <a href="mailto:contactinfo@gmail.com">ELITE
+                                        BIDS@gmail.com</a></p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Cart -->
+
+
+
+    <!-- Start Footer  -->
+    <footer>
+        <div class="footer-main">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-top-box">
+
+                            <ul class="list-time">
+                                <li>Monday - Friday: 08.00am to 05.00pm</li>
+                                <li>Saturday: 10.00am to 08.00pm</li>
+                                <li>Sunday: <span>Closed</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-top-box">
+
+                            <h1 class="text-white">ELITE BIDS</h1>
+                            <p>We are Experts in Antiques, providing authentic treasures for your home.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-top-box">
+
+
+                            <div class="social-icons">
+                                <ul>
+                                    <li><a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i
+                                                class="fab fa-facebook" aria-hidden="true"></i></a></li>
+                                    <li><a href="https://www.twitter.com" target="_blank" aria-label="Twitter"><i
+                                                class="fab fa-twitter" aria-hidden="true"></i></a></li>
+                                    <li><a href="https://www.instagram.com" target="_blank" aria-label="LinkedIn"><i
+                                                class="fab fa-instagram" aria-hidden="true"></i></a></li>
+
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-widget">
+                            <h4>About </h4>
+                            <p>Welcome to where history comes alive through our curated collection of exquisite
+                                antiques. Since we have been dedicated to offering authentic, high-quality pieces that
+                                add timeless charm and elegance to any space. Each item in our collection tells a unique
+                                story, and we take pride in preserving the legacy of these treasures. Explore our
+                                selection and find the perfect piece to bring a touch of history into your home.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-link">
+                            <h4>Information</h4>
+                            <ul>
+                                <li><a href="/about/">About Us</a></li>
+                                <li><a href="/shop/">Shop</a></li>
+                                <li><a href="/cart/">Cart</a></li>
+                                <li><a href="/contact/">Contact Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-link-contact">
+                            <h4>Contact Us</h4>
+                            <ul>
+                                <li>
+                                    <p><i class="fas fa-map-marker-alt"></i>Address: RPD Circle, Belagum</p>
+                                </li>
+                                <li>
+                                    <p><i class="fas fa-phone-square"></i>Phone: <a href="tel:+1-888705770">+91 888 705
+                                            770</a></p>
+                                </li>
+                                <li>
+                                    <p><i class="fas fa-envelope"></i>Email: <a
+                                            href="mailto:contactinfo@gmail.com">ELITE BIDS@gmail.com</a></p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- End Footer  -->
+    <!-- End Footer  -->
+
+    <!-- Start copyright  -->
+    <div class="footer-copyright">
+        <p class="footer-company">All Rights Reserved. &copy; 2024 <a href="#">ELITE BIDS</a>
+    </div>
+    <!-- End copyright  -->
+
+    <a href="#" id="back-to-top" title="Back to top" style="display: none;">&uarr;</a>
+
+    <script src="{% static 'web_js/jquery-3.2.1.min.js' %}"></script>
+    <script src="{% static 'web_js/popper.min.js' %}"></script>
+    <script src="{% static 'web_js/bootstrap.min.js' %}"></script>
+    <!-- ALL PLUGINS -->
+    <script src="{% static 'web_js/jquery.superslides.min.js' %}"></script>
+    <script src="{% static 'web_js/bootstrap-select.js' %}"></script>
+    <script src="{% static 'web_js/inewsticker.js' %}"></script>
+    <script src="{% static 'web_js/bootsnav.js' %}"></script>
+    <script src="{% static 'web_js/images-loded.min.js' %}"></script>
+    <script src="{% static 'web_js/isotope.min.js' %}"></script>
+    <script src="{% static 'web_js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'web_js/baguetteBox.min.js' %}"></script>
+    <script src="{% static 'web_js/form-validator.min.js' %}"></script>
+    <script src="{% static 'web_js/contact-form-script.js' %}"></script>
+    <script src="{% static 'web_js/custom.js' %}"></script>
+
+    <script type="text/javascript">
+
+        function validateEmail(paramEmailID) {
+            var filter = /^[0-9a-z.]+\@[a-z0-9]+\.[a-zA-z0-9]{2,4}$/;
+
+            if (filter.test(paramEmailID)) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+                return false;
+            }
+            return true;
+        }
+
+
+        $(document).ready(function () {
+
+            $("#btn_submit").click(function () {
+
+                if ($("#txtName").val() == "") {
+                    alert("Please Enter Your Name");
+                    $("#txtName").focus();
+                    return false;
+                }
+
+                if ($("#txtSubject").val() == "") {
+                    alert("Please Enter Subject");
+                    $("#txtSubject").focus();
+                    return false;
+                }
+
+                if ($("#txtEmail").val() == "") {
+                    alert("Please Enter Your Email ID");
+                    $("#txtEmail").focus();
+                    return false;
+                }
+
+                if (!validateEmail($("#txtEmail").val())) {
+                    alert("Please Enter Valid Email ID");
+                    $("#txtEmail").focus();
+                    return false;
+                }
+
+                if ($("#txtMessage").val() == "") {
+                    alert("Please Enter Message");
+                    $("#txtMessage").focus();
+                    return false;
+                }
+
+
+
+                $("#btn_submit").prop("disabled", true);
+                sendMessage();
+
+            });
+
+            function sendMessage() {
+                // alert("alert");
+                var formData = new FormData();
+                formData.append("txtName", $("#txtName").val());
+                formData.append("txtEmail", $("#txtEmail").val());
+                formData.append("txtSubject", $("#txtSubject").val());
+                formData.append("txtMessage", $("#txtMessage").val());
+                formData.append("csrfmiddlewaretoken", $('input[name=csrfmiddlewaretoken]').val());
+
+                formData.append("action", 'contact');
+
+                $.ajax({
+                    url: "/web_contact/",
+                    type: "POST",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+
+                        // if(response == 1){
+
+                        alert("Thank you, We will get back to you soon.");
+                        $("#btn_submit").prop("disabled", false);
+                        $("#btn_submit").text('Send Message');
+                        $("#txtName").val("");
+                        $("#txtEmail").val("");
+                        $("#txtSubject").val("");
+                        $("#txtMessage").val("");
+                        $("#txtName").focus();
+                    }
+
+                });
+            }
+        });
+
+
+    </script>
+</body>
+
+</html>

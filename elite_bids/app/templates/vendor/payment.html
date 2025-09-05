@@ -1,0 +1,321 @@
+{% load static %}
+{% csrf_token %}
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="apple-touch-icon" sizes="76x76" href="../assets/img/apple-icon.png">
+    <link rel="icon" type="image/png" href="../assets/img/favicon.ico">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>ELITE BIDS</title>
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+    <!--     Fonts and icons     -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200" rel="stylesheet" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css" />
+    <!-- CSS Files -->
+    <link href="{% static 'assets/css/bootstrap.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'assets/css/light-bootstrap-dashboard.css' %}" rel="stylesheet" />
+    <!-- CSS Just for demo purpose, don't include it in your project -->
+    <link href="{% static 'assets/css/demo.css' %}" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="sidebar" data-image="{% static 'assets/img/sidebar-5.jpg' %}">
+            <!--
+        Tip 1: You can change the color of the sidebar using: data-color="purple | blue | green | orange | red"
+
+        Tip 2: you can also add an image using data-image tag
+    -->
+            <div class="sidebar-wrapper">
+                <div class="logo">
+                    <a href="#" class="simple-text">
+                        Vendor
+                    </a>
+                </div>
+                <ul class="nav">
+            
+                    <li class="nav-item">
+                        <a class="nav-link" href="/categories/">
+                            <i class="nc-icon nc-single-copy-04"></i>
+                            <p>Categories</p>
+                        </a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/sub_categories/">
+                            <i class="nc-icon nc-chart-pie-36"></i>
+                            <p>Sub Categories</p>
+                        </a>
+                    </li>
+
+                     <li class="nav-item">
+                        <a class="nav-link" href="/product/">
+                            <i class="nc-icon nc-grid-45"></i>
+                            <p>Products</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/order/">
+                            <i class="nc-icon nc-delivery-fast"></i>
+                            <p>Order Details</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/stock/">
+                            <i class="nc-icon nc-atom"></i>
+                            <p>Stock</p>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="nav-link" href="/request/">
+                            <i class="nc-icon nc-send"></i>
+                            <p>Request Products</p>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="nav-link" href="/company_product/">
+                            <i class="nc-icon nc-grid-45"></i>
+                            <p>Company Products</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item active">
+                        <a class="nav-link" href="/payment/">
+                            <i class="nc-icon nc-send"></i>
+                            <p>Payment</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/vendor_profit/">
+                            <i class="nc-icon nc-single-copy-04"></i>
+                            <p>Report</p>
+                        </a>
+                    </li>
+                
+                </ul>
+            </div>
+        </div>
+        <div class="main-panel">
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg " color-on-scroll="500">
+                 <div class="container-fluid">
+                   
+                       <div class="collapse navbar-collapse justify-content-end" id="navigation">
+                        <ul class="nav navbar-nav mr-auto">
+                           
+                            <li class="dropdown nav-item">
+                               <i class="nc-icon nc-cart-simple"></i>  ELITE BIDS 
+                            </li>
+                           
+                        </ul>
+                        <ul class="navbar-nav ml-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="/logout/">
+                                  <i class="nc-icon nc-button-power"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            <!-- End Navbar -->
+
+            <div class="content">
+
+                <div class="container-fluid">
+                    <h4 class="card-title">Payment</h4>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card strpied-tabled-with-hover">
+                                <!-- <div class="card-header ">
+                                      <button type="button" class="btn btn-primary" data-toggle="modal"
+                                                data-target="#add_modal" id="add_user">
+                                                Add
+                                    </button>
+                                </div> -->
+                                <div class="card-body table-full-width table-responsive">
+                                    <table class="table table-hover table-striped" id="tableData">
+                                        <thead>
+                                            <tr>
+                                                <th>Sl No</th>
+                                                <th style="display: none;">ID</th>
+                                                <th>Company Name</th>
+                                                <th>Total Amount</th>
+                                                <th>Balance</th>
+                                                <th>Paid</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                      
+                    </div>
+                </div>
+            </div>
+            <footer class="footer">
+                <div class="container-fluid">
+                    <nav>
+                
+                        <p class="copyright text-center">
+                            ©
+                            <script>
+                                document.write(new Date().getFullYear())
+                            </script>
+                            <a href="#">ELITE BIDS</a>
+                        </p>
+                    </nav>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+
+    <!-- ADD WORK  -->
+
+    <div class="modal fade" id="add_modal">
+            <div class="modal-dialog" style="width: 50%;">
+                <div class="modal-content">
+                    <!-- Modal Header -->
+                    <div class="modal-header">
+                        <h4 class="modal-title">ADD</h4>
+                        <button type="button" class="close" data-dismiss="modal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <!-- Modal body -->
+                    <div class="modal-body">
+                        <form action="#">
+                            <div class="row">
+                                <!-- <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Pay Amount<span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="txtAmount">
+                                    </div>
+                                </div> -->
+                            
+                                <div class="col-12 text-center mt-3">
+                                    <button type="button" class="btn btn-success" id="btn_add">
+                                        <span class="spinner-border spinner-border-sm"></span> Save
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADD WORK -->
+
+        <!-- EDIT WORK  -->
+
+        <!-- The Modal -->
+        <div class="modal fade" id="edit_modal">
+            <div class="modal-dialog" style="width: 50%;">
+                <div class="modal-content">
+                    <!-- Modal Header -->
+                    <div class="modal-header">
+                        <h4 class="modal-title">Update</h4>
+                        <button type="button" class="close" data-dismiss="modal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <!-- Modal body -->
+                    <div class="modal-body">
+                        <form action="#">
+                            <input type="hidden" id="edit_id">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Pay Amount<span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="txtAmount">
+                                    </div>
+                                </div>
+                          
+                                <div class="col-12 text-center mt-3">
+                                    <button type="button" class="btn btn-success" id="btn_update">
+                                        <span class="spinner-border spinner-border-sm"></span> Pay
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EDIT WORK -->
+
+
+        <!-- Delete Field -->
+
+        <!-- The Modal -->
+        <div class="modal fade" id="delete_modal">
+            <div class="modal-dialog" style="width: 50%;">
+                <div class="modal-content">
+                    <!-- Modal Header -->
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <!-- Modal body -->
+                    <div class="modal-body">
+                        <p class="text-center">
+                            Are you sure you want to delete?
+                        </p>
+                        <input type="hidden" id="delete_id">
+                        <div class="row">
+                            <div class="col-6 text-right">
+                                <button type="button" class="btn btn-success" id="btn_delete">Yes</button>
+                            </div>
+                            <div class="col-6 text-left">
+                                <button type="button" class="btn btn-danger" data-dismiss="modal">
+                                    No
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- Delete Field -->
+
+</body>
+<!--   Core JS Files   -->
+<script src="{% static 'assets/js/core/jquery.3.2.1.min.js' %}" type="text/javascript"></script>
+<script src="{% static 'assets/js/core/popper.min.js' %}" type="text/javascript"></script>
+<script src="{% static 'assets/js/core/bootstrap.min.js' %}" type="text/javascript"></script>
+<!--  Plugin for Switches, full documentation here: http://www.jque.re/plugins/version3/bootstrap.switch/ -->
+<script src="{% static 'assets/js/plugins/bootstrap-switch.js' %}"></script>
+<!--  Chartist Plugin  -->
+<script src="{% static 'assets/js/plugins/chartist.min.js' %}"></script>
+<!--  Notifications Plugin    -->
+<script src="{% static 'assets/js/plugins/bootstrap-notify.js' %}"></script>
+<!-- Control Center for Light Bootstrap Dashboard: scripts for the example pages etc -->
+<script src="{% static 'assets/js/light-bootstrap-dashboard.js' %} " type="text/javascript"></script>
+<!-- Light Bootstrap Dashboard DEMO methods, don't include it in your project! -->
+<script src="{% static 'assets/js/demo.js' %}"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="{% static 'js/jsPayment.js' %}"></script>
+</html>
